@@ -6,7 +6,7 @@ We categorized the project into 2 major group:
 Unlike other 2D game, this game is designed with a grid system, which means every movement has to be within a single gird.<br>
 To build this grid system, we simply create a grid map and scale it to fit the unit in Unity.<br>
 After creating the map, we have to solve the movement of our roles.<br>
-### movement
+### basic movement
 In this game, we create a "move point" GameObject for each role. When receiving directives to move, we change the position of the move point instantly and then let the role to catch up using the function "Vector3.MoveTowards". This technique is used for both Hero and Sneezer. Note that the move point must not be a child of the role since its movement has to be independent.<br>
 Here we provide the code for the basic control of Hero below. The function "Physics2D.OverlapCircle" is used for collider detection.<br>
 ```C#
@@ -30,9 +30,87 @@ if (Vector3.Distance(this.transform.position, movePoint.position) <= 0.05f)
     }
 }
 ```
+Also, we add a integer variable to store the direction (0 for right, 1 for left, 2 for up, 3 for down). We say that if the player press a arrow key for the first time, Hero will only change direction. The movement starts after pressing the same arrow key for the second time. This setting can let the player be able to shoot in the right direction without moving, which is more reasonable for playing the game. Hence, the movement control becomes more complex as below.<br>
+```C#
+this.transform.position = Vector3.MoveTowards(transform.position, movePoint.position, moveSpeed * Time.deltaTime);
+
+if (Vector3.Distance(this.transform.position, movePoint.position) <= 0.05f)
+{
+    //ChangeAnimationState(FRONT_STANDING);
+
+    if (Input.GetKeyDown(KeyCode.RightArrow)) // Press right button
+    {
+        if (direction == 0) // Already facing right
+        {
+            if (!Physics2D.OverlapCircle(movePoint.position + new Vector3(1f, 0f, 0f), 0.2f, whatStopMovement)) // Collider detection
+            {
+                movePoint.position += new Vector3(1f, 0f, 0f);
+                ChangeAnimationState(RIGHT_MOVE);
+                Invoke("WalkCompleted", ANI_TIME);
+            }
+        } else // Not facing right
+        {
+            direction = 0;
+            ChangeAnimationState(RIGHT_STANDING);
+        }
+    }
+    if (Input.GetKeyDown(KeyCode.LeftArrow)) // Press left button
+    {
+        if (direction == 1) // Already facing left
+        {
+            if (!Physics2D.OverlapCircle(movePoint.position + new Vector3(-1f, 0f, 0f), 0.2f, whatStopMovement)) // Collider detection
+            {
+                movePoint.position += new Vector3(-1f, 0f, 0f);
+                ChangeAnimationState(LEFT_MOVE);
+                Invoke("WalkCompleted", ANI_TIME);
+            }
+        }
+        else // Not facing left
+        {
+            direction = 1;
+            ChangeAnimationState(LEFT_STANDING);
+        }
+    }
+
+    if (Input.GetKeyDown(KeyCode.UpArrow)) // Press up button
+    {
+        if (direction == 2) // Already facing left
+        {
+            if (!Physics2D.OverlapCircle(movePoint.position + new Vector3(0f, 1f, 0f), 0.2f, whatStopMovement)) // Collider detection
+            {
+                movePoint.position += new Vector3(0f, 1f, 0.1f);
+                ChangeAnimationState(BACK_MOVE);
+                Invoke("WalkCompleted", ANI_TIME);
+            }
+        }
+        else // Not facing left
+        {
+            direction = 2;
+            ChangeAnimationState(BACK_STANDING);
+        }
+    }
+
+    if (Input.GetKeyDown(KeyCode.DownArrow)) // Press down button
+    {
+        if (direction == 3) // Already facing down
+        {
+            if (!Physics2D.OverlapCircle(movePoint.position + new Vector3(0f, -1f, 0f), 0.2f, whatStopMovement)) // Collider detection
+            {
+                movePoint.position += new Vector3(0f, -1f, -0.1f);
+                ChangeAnimationState(FRONT_MOVE);
+                Invoke("WalkCompleted",ANI_TIME);
+            }
+        }
+        else // facing    
+        {
+            direction = 3;
+            ChangeAnimationState(FRONT_STANDING);
+        }
+    }
+```
 ### shoot
-#### direction
-In order to let Hero shoot in the right direction, we add a integer variable to store the direction (0 for right, 1 for left, 2 for up, 3 for down). We say that if the player press a arrow key for the first time, Hero will change direction without moving.
+In order to let Hero shoot in the right direction, we add a integer variable to store the direction (0 for right, 1 for left, 2 for up, 3 for down). The bullet will be shot along the direction depending on the value of this variable.<br>
+
 ## 2. Sneezer
 ### movement
 ### sneeze
