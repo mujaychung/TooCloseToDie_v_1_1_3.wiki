@@ -1,4 +1,4 @@
-We categorized the project into  group:
+We categorized the project into 2 major group:
 
 # 1. ROLE
 ## 1. Sneezer
