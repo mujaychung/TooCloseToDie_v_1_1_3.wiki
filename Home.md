@@ -1,10 +1,10 @@
 We categorized the project into 2 major group:
 
 # 1. ROLE
-## 2. Hero
+## 1. Hero
 ### movement
 ### shoot
-## 1. Sneezer
+## 2. Sneezer
 ### movement
 ### sneeze
 ### (Flashing)
