@@ -231,10 +231,10 @@ public class Flashing : MonoBehaviour
 
 
 # 2. GAME CONTROL
-## 1.Cure Control
-## 2.Health Bar
-## 3.Count
-## 4.Remain Count
+## 1. Cure Control
+## 2. Health Bar
+## 3. Count
+## 4. Remain Count
 
 
 
