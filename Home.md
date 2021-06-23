@@ -14,10 +14,10 @@ We categorized the project into  group:
 ### infection
 
 # 2. GAME CONTROL
-## Cure Control
-## Health Bar
-## Count
-### Remain Count
+## 1.Cure Control
+## 2.Health Bar
+## 3.Count
+### 4.Remain Count
 
 
 
