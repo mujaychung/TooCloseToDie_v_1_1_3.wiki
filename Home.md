@@ -1,4 +1,4 @@
-We categorized the project into 2 major group:
+We categorized the project into 2 major groups: role and game control.
 
 # 1. ROLE
 ## 1. Hero
