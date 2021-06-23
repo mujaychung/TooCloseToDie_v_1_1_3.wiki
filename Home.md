@@ -231,10 +231,43 @@ public class Flashing : MonoBehaviour
 
 
 # 2. GAME CONTROL
+![Side Bar](https://github.com/mujaychung/TooCloseToDie_v_1_1_3/blob/main/截圖%202021-06-23%20下午5.53.25.png)<br>
+This side bar represent the remain uninfected mans, rest bullets and health point respectively.
 ## 1. Cure Control
+
 ## 2. Health Bar
-## 3. Count
-## 4. Remain Count
+## 3. Remain Count
+![Remain](https://github.com/mujaychung/TooCloseToDie_v_1_1_3/blob/main/截圖%202021-06-23%20下午5.53.33.png)<br>
+When Hero shot all Sneezers down, the win screen would be activated and it shows the remain uninfected number.
+On the other hand, when there is no uninfected, game over.
+```
+    void Update()
+    {
+        GameObject[] sneezers = GameObject.FindGameObjectsWithTag("Sneezer");
+        sneezerCount = sneezers.Length;
+
+        GameObject[] normalers = GameObject.FindGameObjectsWithTag("Normaler");
+        normalerCount = normalers.Length;
+
+        GameObject[] viruses = GameObject.FindGameObjectsWithTag("Virus");
+        virusCount = viruses.Length;
+
+        if (normalerCount == 0) // Lose (no more healthyman)
+        {
+            gameOverScreen.Setup();
+        }
+
+        if(sneezerCount == 0) // Win (no more sneezer)
+        {
+            Win(normalerCount);
+        }
+    }
+
+    void Win(int score)
+    {
+        winScreen.Setup(score);
+    }
+```
 
 
 
