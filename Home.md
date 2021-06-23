@@ -234,13 +234,42 @@ public class Flashing : MonoBehaviour
 ![Side Bar](https://github.com/mujaychung/TooCloseToDie_v_1_1_3/blob/main/截圖%202021-06-23%20下午5.53.25.png)<br>
 This side bar represent the remain uninfected mans, rest bullets and health point respectively.
 ## 1. Cure Control
+![rest bullet](https://github.com/mujaychung/TooCloseToDie_v_1_1_3/blob/main/截圖%202021-06-23%20下午5.53.38.png)<br>
+There is total 3 shot, and each shot would reload automatically.<br>
+The period is defined as BULLET_PER_SECOND
+```C#
+            // Bullet Reload
+            bulletCount = Mathf.Clamp(bulletCount + Time.deltaTime * BULLET_PER_SECOND , 0f, MAX_BULLET);
+
+            if (bulletCount >= 2)
+            {
+                Cure_0.sizeDelta = new Vector2(bulletCount - 2f, CURE_HEIGHT);
+                Cure_1.sizeDelta = CURE_SIZE;
+                Cure_2.sizeDelta = CURE_SIZE;
+            }
+            else if (bulletCount < 2 && bulletCount >= 1)
+            {
+                Cure_0.sizeDelta = new Vector2(0f, CURE_HEIGHT);
+                Cure_1.sizeDelta = new Vector2(bulletCount - 1f, 0.3f);
+                Cure_2.sizeDelta = CURE_SIZE;
+            }
+            else if (bulletCount <= 1)
+            {
+                Cure_0.sizeDelta = new Vector2(0f, CURE_HEIGHT);
+                Cure_1.sizeDelta = new Vector2(0f, CURE_HEIGHT);
+                Cure_2.sizeDelta = new Vector2(bulletCount, CURE_HEIGHT);
+            }
+```
 
 ## 2. Health Bar
+![Health Point](https://github.com/mujaychung/TooCloseToDie_v_1_1_3/blob/main/截圖%202021-06-23%20下午5.54.48.png)<br>
+
+
 ## 3. Remain Count
 ![Remain](https://github.com/mujaychung/TooCloseToDie_v_1_1_3/blob/main/截圖%202021-06-23%20下午5.53.33.png)<br>
-When Hero shot all Sneezers down, the win screen would be activated and it shows the remain uninfected number.
+When Hero shot all Sneezers down, the win screen would be activated and it shows the remain uninfected number.<br>
 On the other hand, when there is no uninfected, game over.
-```
+```C#
     void Update()
     {
         GameObject[] sneezers = GameObject.FindGameObjectsWithTag("Sneezer");
