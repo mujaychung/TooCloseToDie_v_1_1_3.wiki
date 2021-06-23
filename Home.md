@@ -7,7 +7,7 @@ Unlike other 2D game, this game is designed with a grid system, which means ever
 To build this grid system, we simply create a grid map and scale it to fit the unit in Unity.<br>
 After creating the map, we have to solve the movement of our roles.<br>
 ### basic movement
-In this game, we create a "move point" GameObject for each role. When receiving directives to move, we change the position of the move point instantly and then let the role to catch up using the function "Vector3.MoveTowards". This technique is used for both Hero and Sneezer. Note that the move point must not be a child of the role since the movement of the two have to be independent with each other.<br>
+In this game, we create a "move point" GameObject for each role. When receiving directives to move, we change the position of the move point instantly and then let the role to catch up using the function "Vector3.MoveTowards". This technique is used for all Hero, Uninfected man and Sneezer. Note that the move point must not be a child of the role since the movement of the two have to be independent with each other.<br>
 Here we provide the code for the basic control of Hero below. The function "Physics2D.OverlapCircle" is used for collider detection.<br>
 ```C#
 this.transform.position = Vector3.MoveTowards(transform.position, movePoint.position, moveSpeed * Time.deltaTime);
@@ -133,7 +133,7 @@ void Update()
 #### trigger objects
 There are three types of result when the bullet's collider triggers another collider.<br>
 1. Obstacles/boundaries: Destroy the bullet itself.
-2. Sneezer/virus: Destroy both the bullet and the sneezer/virus.
+2. Sneezer/Virus: Destroy both the bullet and the sneezer/Virus.
 3. Uninfected: Destroy both the bullet and the uninfected. Also set a "freeze screen" to active to start a three-second countdown. The freeze screen is an extra punishment for player when shooting an uninfected man. It is controlled by the script provided below.
 ```C#
 int countdownTime = 3;
@@ -159,14 +159,76 @@ IEnumerator CountDownToStart ()
     this.gameObject.SetActive(false);
 }
 ```
-## 2. Sneezer
+## 2. Uninfected Man
 ### movement
-### sneeze
-### (Flashing)
-
-## 3. Uninfected Man
-### movement
+This is pretty similar to the movement for Hero. The difference is that it generates a random direction for each movement, which makes it look like wandering around.<br>
 ### infection
+When the collider triggers a collider of a Sneezer or a Virus, we want it to turn into a Sneezer. To do so, we simply destroy it and generate a Sneezer in its position.
+## 3. Sneezer
+### movement
+This is pretty similar to the movement for Uninfected man. The difference is that here we need to create a random variable to determine whether it will sneeze or move.
+### sneeze
+When a Sneezer sneezes we simply generate a Virus in its position. Here we also use the function "Physics2D.OverlapCircle" to avoid generating a Virus when there is already one.
+### social distancing (flashing red frame)
+While designing this game, we wanted to simulate the world's situation during COVID-19 pandemic. We create a frame with a size of 3x3 around each Sneezer. If Hero entries this zone, the frame will flash with a red light. We do this by controlling the transparency (alpha) of the frame's sprite renderer with the following code.
+```C#
+public class Flashing : MonoBehaviour
+{
+    SpriteRenderer image;
+    Coroutine currentFlashRoutine = null;
+    
+    private void Awake()
+    {
+        image = this.GetComponent<SpriteRenderer>();
+        image.color = new Color(1, 0, 0, 0);
+    }
+
+    public void StartFlash(float sceondsForOneFlash, float maxAlpha)
+    {
+        // Ensure maxAlpha is not above 1
+        maxAlpha = Mathf.Clamp(maxAlpha, 0, 1);
+
+        if(currentFlashRoutine != null)
+        {
+            StopCoroutine(currentFlashRoutine);
+        }
+        currentFlashRoutine = StartCoroutine(Flash(sceondsForOneFlash, maxAlpha));
+    }
+
+    IEnumerator Flash(float sceondsForOneFlash, float maxAlpha)
+    {
+        // Animate flash in
+        float flashInDuration = sceondsForOneFlash / 2;
+        for(float t = 0; t <= flashInDuration; t += Time.deltaTime)
+        {
+            // Create a new color change
+            Color colorThisFrame = image.color;
+            colorThisFrame.a = Mathf.Lerp(0, maxAlpha, t / flashInDuration);
+            image.color = colorThisFrame;
+
+            // Wait until the next frame
+            yield return null;
+        }
+
+        // Animate flash out
+        float flashOutDuration = sceondsForOneFlash / 2;
+        for(float t = 0; t <= flashOutDuration; t += Time.deltaTime)
+        {
+            // Create a new color change
+            Color colorThisFrame = image.color;
+            colorThisFrame.a = Mathf.Lerp(maxAlpha, 0, t / flashOutDuration);
+            image.color = colorThisFrame;
+
+            // Wait until the next frame
+            yield return null;
+        }
+
+        // Ensure alpha is set to 0
+        image.color = new Color(1, 0, 0, 0);
+    }
+}
+```
+
 
 # 2. GAME CONTROL
 ## 1.Cure Control
