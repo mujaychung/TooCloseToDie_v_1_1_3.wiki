@@ -7,7 +7,7 @@ Unlike other 2D game, this game is designed with a grid system, which means ever
 To build this grid system, we simply create a grid map and scale it to fit the unit in Unity.<br>
 After creating the map, we have to solve the movement of our roles.<br>
 ### basic movement
-In this game, we create a "move point" GameObject for each role. When receiving directives to move, we change the position of the move point instantly and then let the role to catch up using the function "Vector3.MoveTowards". This technique is used for both Hero and Sneezer. Note that the move point must not be a child of the role since its movement has to be independent.<br>
+In this game, we create a "move point" GameObject for each role. When receiving directives to move, we change the position of the move point instantly and then let the role to catch up using the function "Vector3.MoveTowards". This technique is used for both Hero and Sneezer. Note that the move point must not be a child of the role since the movement of the two have to be independent with each other.<br>
 Here we provide the code for the basic control of Hero below. The function "Physics2D.OverlapCircle" is used for collider detection.<br>
 ```C#
 this.transform.position = Vector3.MoveTowards(transform.position, movePoint.position, moveSpeed * Time.deltaTime);
@@ -106,7 +106,7 @@ if (Vector3.Distance(this.transform.position, movePoint.position) <= 0.05f)
     }
 }
 ```
-### shoot
+### shoot bullets
 #### move along direction
 When the player presses space key, we simply generate a GameObject "bullet" using "Instantiate" which is set as a prefab.<br>
 For the bullet prefab, we create its own script, saying that it will move along the right direction using the variable "direction" taken from Hero.<br>
@@ -131,6 +131,34 @@ void Update()
 }
 ```
 #### trigger objects
+There are three types of result when the bullet's collider triggers another collider.<br>
+1. Obstacles/boundaries: Destroy the bullet itself.
+2. Sneezer/virus: Destroy both the bullet and the sneezer/virus.
+3. Uninfected: Destroy both the bullet and the uninfected. Also set a "freeze screen" to active to start a three-second countdown. The freeze screen is an extra punishment for player when shooting an uninfected man. It is controlled by the script provided below.
+```C#
+int countdownTime = 3;
+
+public void Setup ()
+{
+    this.gameObject.SetActive(true);
+    StartCoroutine(CountDownToStart());
+}
+
+IEnumerator CountDownToStart ()
+{
+    countdownTime = 3;
+
+    hero.GetComponent<Hero>().enabled = false;
+    while (countdownTime > 0)
+    {
+        countdownText.text = "Freezed until  " + countdownTime.ToString() + "s";
+        yield return new WaitForSeconds(1f);
+        countdownTime -= 1;
+    }
+    hero.GetComponent<Hero>().enabled = true;
+    this.gameObject.SetActive(false);
+}
+```
 ## 2. Sneezer
 ### movement
 ### sneeze
