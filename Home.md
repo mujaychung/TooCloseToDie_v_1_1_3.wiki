@@ -132,8 +132,8 @@ void Update()
 ```
 #### trigger objects
 There are three types of result when the bullet's collider triggers another collider.<br>
-1. Obstacles/boundaries: Destroy the bullet itself.
-2. Sneezer/Virus: Destroy both the bullet and the sneezer/Virus.
+1. Obstacles / boundaries: Destroy the bullet itself.
+2. Sneezer / Virus: Destroy both the bullet and the sneezer / Virus.
 3. Uninfected: Destroy both the bullet and the uninfected. Also set a "freeze screen" to active to start a three-second countdown. The freeze screen is an extra punishment for player when shooting an uninfected man. It is controlled by the script provided below.
 ```C#
 int countdownTime = 3;
