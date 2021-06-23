@@ -1,13 +1,13 @@
 We categorized the project into 2 major group:
 
 # 1. ROLE
+## 2. Hero
+### movement
+### shoot
 ## 1. Sneezer
 ### movement
 ### sneeze
 ### (Flashing)
-## 2. Hero
-### movement
-### shoot
 
 ## 3. Uninfected Man
 ### movement
