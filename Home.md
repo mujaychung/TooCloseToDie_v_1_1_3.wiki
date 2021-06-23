@@ -263,7 +263,46 @@ The period is defined as BULLET_PER_SECOND
 
 ## 2. Health Bar
 ![Health Point](https://github.com/mujaychung/TooCloseToDie_v_1_1_3/blob/main/截圖%202021-06-23%20下午5.54.48.png)<br>
+The code below shows how to differentiate the hurt and health point.<br>
+Hero would regen(the blood would increase automatically).
+```C#
+ void Update()
+    {
+        GameObject[] sneezers = GameObject.FindGameObjectsWithTag("Sneezer");
+        selfColliders = new CapsuleCollider2D[sneezers.Length];
+        distanceColliders = new BoxCollider2D[sneezers.Length];
 
+        for (var i = 0; i < sneezers.Length; i++)
+        {
+            selfColliders[i] = sneezers[i].GetComponent<CapsuleCollider2D>();
+            distanceColliders[i] = sneezers[i].transform.GetChild(0).GetComponent<BoxCollider2D>();
+        }
+
+        //將綠色血條同步到當前血量長度
+        lifePoint.sizeDelta = new Vector2(currentHealth, lifePoint.sizeDelta.y);
+        if (hurt.sizeDelta.x > lifePoint.sizeDelta.x)
+        {
+            //讓傷害量(紅色血條)逐漸追上當前血量
+            hurt.sizeDelta += new Vector2(-5f, 0) * Time.deltaTime * 2;
+        } else if(hurt.sizeDelta.x < lifePoint.sizeDelta.x)
+        {
+            hurt.sizeDelta = lifePoint.sizeDelta;
+        }
+
+        //回血
+        if (currentHealth < maxHealth)
+        {
+            currentHealth += 10f * Time.deltaTime;
+        }
+
+        // Game over
+        if (currentHealth <= 0)
+        {
+            gameOverScreen.Setup();
+        }
+
+    }
+```
 
 ## 3. Remain Count
 ![Remain](https://github.com/mujaychung/TooCloseToDie_v_1_1_3/blob/main/截圖%202021-06-23%20下午5.53.33.png)<br>
