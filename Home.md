@@ -30,7 +30,7 @@ if (Vector3.Distance(this.transform.position, movePoint.position) <= 0.05f)
     }
 }
 ```
-Also, we add a integer variable to store the direction (0 for right, 1 for left, 2 for up, 3 for down). We say that if the player press a arrow key for the first time, Hero will only change direction. The movement starts after pressing the same arrow key for the second time. This setting can let the player be able to shoot in the right direction without moving, which is more reasonable for playing the game. Hence, the movement control becomes more complex as below.<br>
+Also, we add a integer variable to store the direction (0 for right, 1 for left, 2 for up, 3 for down). We say that if the player press a arrow key for the first time, Hero will only change direction. The movement starts after pressing the same arrow key for the second time. This setting can let the player be able to shoot in the right direction without moving, which is more reasonable for playing the game. Hence, the movement control becomes more complex since we have to determine whether the action is moving or turning depending on the value of the variable "direction". The code is provided below.<br>
 ```C#
 this.transform.position = Vector3.MoveTowards(transform.position, movePoint.position, moveSpeed * Time.deltaTime);
 
@@ -64,8 +64,7 @@ if (Vector3.Distance(this.transform.position, movePoint.position) <= 0.05f)
                 ChangeAnimationState(LEFT_MOVE);
                 Invoke("WalkCompleted", ANI_TIME);
             }
-        }
-        else // Not facing left
+        } else // Not facing left
         {
             direction = 1;
             ChangeAnimationState(LEFT_STANDING);
@@ -82,8 +81,7 @@ if (Vector3.Distance(this.transform.position, movePoint.position) <= 0.05f)
                 ChangeAnimationState(BACK_MOVE);
                 Invoke("WalkCompleted", ANI_TIME);
             }
-        }
-        else // Not facing left
+        } else // Not facing left
         {
             direction = 2;
             ChangeAnimationState(BACK_STANDING);
@@ -100,17 +98,39 @@ if (Vector3.Distance(this.transform.position, movePoint.position) <= 0.05f)
                 ChangeAnimationState(FRONT_MOVE);
                 Invoke("WalkCompleted",ANI_TIME);
             }
-        }
-        else // facing    
+        } else // Not facing down    
         {
             direction = 3;
             ChangeAnimationState(FRONT_STANDING);
         }
     }
+}
 ```
 ### shoot
-In order to let Hero shoot in the right direction, we add a integer variable to store the direction (0 for right, 1 for left, 2 for up, 3 for down). The bullet will be shot along the direction depending on the value of this variable.<br>
+#### move along direction
+When the player presses space key, we simply generate a GameObject "bullet" using "Instantiate" which is set as a prefab.<br>
+For the bullet prefab, we create its own script, saying that it will move along the right direction using the variable "direction" taken from Hero.<br>
+```C#
+void Start()
+{
+    hero = GameObject.Find("Hero");
+    hero_script = hero.GetComponent<Hero>();
+    direction = hero_script.direction;
+}
 
+void Update()
+{
+    if (direction == 0)
+        this.transform.Translate(Vector3.right * bullet_speed * Time.deltaTime);
+    else if (direction == 1)
+        this.transform.Translate(Vector3.left * bullet_speed * Time.deltaTime);
+    else if (direction == 2)
+        this.transform.Translate(Vector3.up * bullet_speed * Time.deltaTime);
+    else
+        this.transform.Translate(Vector3.down * bullet_speed * Time.deltaTime);
+}
+```
+#### trigger objects
 ## 2. Sneezer
 ### movement
 ### sneeze
