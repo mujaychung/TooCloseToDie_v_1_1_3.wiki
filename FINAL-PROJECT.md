@@ -309,8 +309,3 @@ On the other hand, when there is no uninfected, game over.
         winScreen.Setup(score);
     }
 ```
-
-
-
-this.transform.position = Vector3.MoveTowards(transform.position, move
-this.transform.position = Vector3.MoveTowards(transform.position, move
